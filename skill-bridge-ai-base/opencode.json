@@ -1,0 +1,27 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "instructions": ["docs/*.md"],
+  "permission": {
+    "edit": "ask",
+    "bash": {
+      "*": "ask",
+      "ls*": "allow",
+      "cat *": "allow",
+      "pytest*": "allow",
+      "ruff *": "allow",
+      "npm test*": "allow",
+      "alembic upgrade*": "ask",
+      "rm *": "deny"
+    }
+  },
+  "agent": {
+    "reviewer": {
+      "description": "Reviews changes against AGENTS.md: structure, tests, data-honesty and privacy rules. Read-only.",
+      "mode": "subagent",
+      "permission": {
+        "edit": "deny",
+        "bash": "deny"
+      }
+    }
+  }
+}
